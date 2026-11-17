@@ -1,0 +1,42 @@
+:root {
+  /* Karirin brand — v3, dari logo */
+  --color-ink-black: #000000;
+  --color-paper-white: #ffffff;
+  --color-mist: #f4f4f4;
+  --color-lavender: #efedfb;      /* hero/accent band */
+  --color-periwinkle: #8277df;    /* CTA filled */
+  --color-periwinkle-deep: #5a4bc4; /* hover/pressed */
+  --color-indigo-depth: #211375;  /* dark band, teks di lavender */
+  --color-star: #f5e04e;          /* dekoratif saja (badge, eyebrow dark) */
+  --color-faded-lilac: #cccccc;   /* disabled/border tag */
+
+  /* Type scale — Whereby-style v2 */
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-subheading: 18px;
+  --text-heading-sm: 24px;
+  --text-heading: 40px;
+  --text-heading-lg: 48px;
+  --text-display: 80px;
+  --text-display-xl: 120px;
+
+  /* Spacing (base 8px) */
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  /* Radius — pill 40px signature */
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 40px;
+  --page-max-width: 1200px;
+}
