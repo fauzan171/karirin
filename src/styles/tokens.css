@@ -1,16 +1,22 @@
 :root {
-  /* Karirin brand — v3, dari logo */
+  /* Karirin brand — v3, dari logo & maskot Sibunga */
   --color-ink-black: #000000;
   --color-paper-white: #ffffff;
   --color-mist: #f4f4f4;
-  --color-lavender: #efedfb;      /* hero/accent band */
-  --color-periwinkle: #8277df;    /* CTA filled */
-  --color-periwinkle-deep: #5a4bc4; /* hover/pressed */
-  --color-indigo-depth: #211375;  /* dark band, teks di lavender */
-  --color-star: #f5e04e;          /* dekoratif saja (badge, eyebrow dark) */
-  --color-faded-lilac: #cccccc;   /* disabled/border tag */
+  --color-lavender: #efedfb;        /* hero/accent band */
+  --color-periwinkle: #8277df;      /* CTA filled */
+  --color-periwinkle-deep: #5a4bc4; /* hover/pressed & accessible text accent */
+  --color-indigo-depth: #211375;    /* dark band, high-contrast heading/text */
+  --color-star: #f5e04e;            /* dekoratif saja (badge, eyebrow on dark) */
+  --color-faded-lilac: #cccccc;     /* disabled/border tag */
+  --color-border-soft: #e6e4f2;     /* hairline card border */
+  --color-text-muted: #4b4b57;      /* secondary body copy */
 
-  /* Type scale — Whereby-style v2 */
+  /* Elevation — DESIGN.md */
+  --shadow-photo: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-mockup: 0 12px 32px rgba(0, 0, 0, 0.06);
+
+  /* Type scale */
   --text-caption: 12px;
   --text-body-sm: 14px;
   --text-body: 16px;

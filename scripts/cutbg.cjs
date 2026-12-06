@@ -73,7 +73,29 @@ const FILES = ["sibunga.jpeg", "sibunga2.jpeg", "sibunga3.jpeg", "sibunga4.jpeg"
     }
 
     const out = src.replace(/\.jpeg$/, ".png");
-    await sharp(data, { raw: { width: W, height: H, channels: C } })
+    const cutBuf = await sharp(data, { raw: { width: W, height: H, channels: C } })
+      .png()
+      .toBuffer();
+
+    const trimmed = await sharp(cutBuf)
+      .trim()
+      .resize({
+        width: 720,
+        height: 720,
+        fit: "contain",
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .toBuffer();
+
+    await sharp({
+      create: {
+        width: 800,
+        height: 800,
+        channels: 4,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      },
+    })
+      .composite([{ input: trimmed, gravity: "center" }])
       .resize({ width: OUT_W })
       .png({ compressionLevel: 9, palette: true, quality: 90 })
       .toFile(out);

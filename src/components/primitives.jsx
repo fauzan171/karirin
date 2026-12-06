@@ -1,15 +1,17 @@
-/* Komponen primitif design system Karirin v3 — pure presentational. */
+/* Komponen primitif design system Karirin v3 — presentational primitives. */
 
 /* ── Typography ── */
-export function Eyebrow({ children }) {
+export function Eyebrow({ children, style, ...props }) {
   return (
     <p
+      className="eyebrow"
       style={{
         fontSize: "14px",
         fontWeight: 500,
-        color: "var(--color-periwinkle-deep)",
         marginBottom: "var(--spacing-8)",
+        ...style,
       }}
+      {...props}
     >
       {children}
     </p>
@@ -17,61 +19,66 @@ export function Eyebrow({ children }) {
 }
 
 /* ── Buttons — pill 40px signature ── */
-const BUTTON_STYLE = {
-  background: "var(--color-periwinkle)",
-  color: "var(--color-paper-white)",
-  border: "none",
+const BUTTON_BASE = {
   borderRadius: "var(--radius-pill)",
-  padding: "14px 24px",
+  padding: "13px 24px",
   font: "500 var(--text-body) Inter, sans-serif",
+  lineHeight: 1.25,
   cursor: "pointer",
   textDecoration: "none",
-  display: "inline-block",
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "8px",
+  textAlign: "center",
 };
 
-export function ButtonFilled({ children, as = "button", ...props }) {
+export function ButtonFilled({ children, as = "button", className = "", style, ...props }) {
   const Tag = as;
+  const extraProps = as === "button" ? { type: "button", ...props } : props;
   return (
     <Tag
-      className="btn-filled"
+      className={`btn-filled ${className}`.trim()}
       style={{
-        ...BUTTON_STYLE,
+        ...BUTTON_BASE,
+        background: "var(--color-periwinkle)",
+        color: "var(--color-paper-white)",
+        border: "1px solid transparent",
+        ...style,
       }}
-      {...props}
+      {...extraProps}
     >
       {children}
     </Tag>
   );
 }
 
-export function ButtonOutline({ children, as = "button", ...props }) {
+export function ButtonOutline({ children, as = "button", className = "", style, ...props }) {
   const Tag = as;
+  const extraProps = as === "button" ? { type: "button", ...props } : props;
   return (
     <Tag
-      className="btn-outline"
+      className={`btn-outline ${className}`.trim()}
       style={{
+        ...BUTTON_BASE,
         background: "transparent",
         color: "var(--color-periwinkle-deep)",
         border: "1px solid var(--color-periwinkle-deep)",
-        borderRadius: "var(--radius-pill)",
-        padding: "14px 24px",
-        font: "500 var(--text-body) Inter, sans-serif",
-        cursor: "pointer",
-        textDecoration: "none",
-        display: "inline-block",
+        ...style,
       }}
-      {...props}
+      {...extraProps}
     >
       {children}
     </Tag>
   );
 }
 
-export function ButtonNav({ children, active = false, as = "button", ...props }) {
+export function ButtonNav({ children, active = false, as = "button", className = "", style, ...props }) {
   const Tag = as;
+  const extraProps = as === "button" ? { type: "button", ...props } : props;
   return (
     <Tag
-      className="btn-nav"
+      className={`btn-nav ${className}`.trim()}
       style={{
         background: "transparent",
         border: "none",
@@ -81,8 +88,9 @@ export function ButtonNav({ children, active = false, as = "button", ...props })
         cursor: "pointer",
         textDecoration: "none",
         display: "inline-block",
+        ...style,
       }}
-      {...props}
+      {...extraProps}
     >
       {children}
     </Tag>
@@ -90,13 +98,17 @@ export function ButtonNav({ children, active = false, as = "button", ...props })
 }
 
 /* ── Cards ── */
-export function CardMist({ children, style, ...props }) {
+export function CardMist({ children, className = "", style, ...props }) {
   return (
     <div
+      className={className}
       style={{
         background: "var(--color-mist)",
         borderRadius: "var(--radius-lg)",
         padding: "var(--spacing-32)",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
         ...style,
       }}
       {...props}
@@ -106,14 +118,18 @@ export function CardMist({ children, style, ...props }) {
   );
 }
 
-export function CardPaper({ children, style, ...props }) {
+export function CardPaper({ children, className = "", style, ...props }) {
   return (
     <div
+      className={className}
       style={{
         background: "var(--color-paper-white)",
         borderRadius: "var(--radius-lg)",
         padding: "var(--spacing-32)",
-        border: "1px solid var(--color-mist)",
+        border: "1px solid var(--color-border-soft)",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
         ...style,
       }}
       {...props}
@@ -123,10 +139,41 @@ export function CardPaper({ children, style, ...props }) {
   );
 }
 
-/* Transparent mascot shell — PNG cutout floats on the section background */
+/* Transparent mascot shell — PNG cutout floats cleanly on section/card surface */
 export function MascotFrame({ children, style, ...props }) {
   return (
-    <div style={style} {...props}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", ...style }} {...props}>
+      {children}
+    </div>
+  );
+}
+
+/* Editorial photo frame — 12px radius + soft shadow (DESIGN.md) */
+export function PhotoFrame({ src, alt, style, imgStyle, children, ...props }) {
+  return (
+    <div
+      style={{
+        position: "relative",
+        borderRadius: "var(--radius-lg)",
+        overflow: "hidden",
+        boxShadow: "var(--shadow-photo)",
+        background: "var(--color-mist)",
+        aspectRatio: "4 / 3",
+        ...style,
+      }}
+      {...props}
+    >
+      <img
+        src={src}
+        alt={alt}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          display: "block",
+          ...imgStyle,
+        }}
+      />
       {children}
     </div>
   );
@@ -164,14 +211,16 @@ export function Tag({ children, star = false, style, ...props }) {
   return (
     <span
       style={{
-        background: star ? "var(--color-star)" : "transparent",
+        background: star ? "var(--color-star)" : "var(--color-paper-white)",
         color: "var(--color-ink-black)",
-        border: star ? "none" : "1px solid var(--color-faded-lilac)",
+        border: star ? "1px solid transparent" : "1px solid var(--color-faded-lilac)",
         borderRadius: "var(--radius-sm)",
         padding: "4px 10px",
         fontSize: "var(--text-caption)",
-        fontWeight: 500,
+        fontWeight: 600,
         display: "inline-block",
+        lineHeight: 1.2,
+        whiteSpace: "nowrap",
         ...style,
       }}
       {...props}
@@ -182,29 +231,34 @@ export function Tag({ children, star = false, style, ...props }) {
 }
 
 /* ── Feature list '+' ── */
-export function Feat({ children }) {
+export function Feat({ children, style }) {
   return (
-    <div style={{ display: "flex", gap: "12px", marginTop: "12px", fontSize: "var(--text-body)" }}>
-      <span style={{ color: "var(--color-periwinkle-deep)", fontWeight: 500 }}>+</span>
+    <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginTop: "10px", fontSize: "var(--text-body)", ...style }}>
+      <span style={{ color: "var(--color-periwinkle-deep)", fontWeight: 600, flexShrink: 0 }}>+</span>
       <span>{children}</span>
     </div>
   );
 }
 
 /* ── Form Input ── */
-export function Input({ label, ...props }) {
+export function Input({ label, style, ...props }) {
   return (
     <label style={{ display: "block", marginBottom: "var(--spacing-16)" }}>
-      {label && <Eyebrow>{label}</Eyebrow>}
+      {label && (
+        <span style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "var(--color-indigo-depth)", marginBottom: "6px" }}>
+          {label}
+        </span>
+      )}
       <input
         style={{
           width: "100%",
           background: "var(--color-paper-white)",
           border: "1px solid var(--color-faded-lilac)",
           borderRadius: "var(--radius-sm)",
-          padding: "12px 16px",
+          padding: "12px 14px",
           font: "400 var(--text-body) Inter, sans-serif",
           color: "var(--color-ink-black)",
+          ...style,
         }}
         {...props}
       />
