@@ -135,11 +135,59 @@ export default function GlobalStyles() {
         .section { padding: 56px 0; }
       }
 
-      @media (max-width: 560px) {
-        .grid-4 { grid-template-columns: 1fr; }
-        h1 { font-size: 36px; }
-        h2 { font-size: 28px; }
+      @media (max-width: 600px) {
+        .container { padding: 0 16px; }
+        .section { padding: 48px 0; }
+        .hero-section { padding: 40px 0 48px !important; }
+        h1 { font-size: 34px; }
+        h2 { font-size: 26px; }
+        h3 { font-size: 17px; }
         .modal-card { padding: 24px 20px; }
+
+        .hero-badges { gap: 12px !important; font-size: 13px !important; margin-top: 20px !important; }
+        .hero-chip { padding: 12px !important; gap: 10px !important; }
+        .hero-chip img { width: 38px !important; height: 38px !important; }
+
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px !important;
+          margin-top: 24px !important;
+        }
+        .compact-card { padding: 14px !important; }
+        .program-media { height: 124px !important; padding: 14px 12px !important; }
+        .program-media img { max-height: 92px !important; }
+        .program-media .program-tag {
+          top: 8px !important;
+          left: 8px !important;
+          font-size: 10px !important;
+          padding: 3px 7px !important;
+        }
+        .program-body { padding: 14px !important; }
+        .card-meta { font-size: 12px !important; line-height: 1.3 !important; }
+        .card-desc { font-size: 13px !important; line-height: 1.4 !important; margin-top: 8px !important; }
+        .program-footer { margin-top: 12px !important; padding-top: 12px !important; }
+        .card-price { font-size: 14px !important; margin-bottom: 10px !important; }
+
+        .pricing-header { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+        .pricing-amount { font-size: 21px !important; margin-top: 8px !important; }
+        .pricing-unit { font-size: 11px !important; }
+        .pricing-highlights { margin-top: 10px !important; margin-bottom: 14px !important; }
+        .pricing-highlights .feat-row {
+          font-size: 12px !important;
+          gap: 6px !important;
+          margin-top: 6px !important;
+          line-height: 1.35 !important;
+        }
+
+        .grid-4 .btn-filled,
+        .grid-4 .btn-outline {
+          padding: 9px 10px !important;
+          font-size: 13px !important;
+        }
+      }
+
+      @media (max-width: 330px) {
+        .grid-4 { grid-template-columns: 1fr; }
       }
     `}</style>
   );

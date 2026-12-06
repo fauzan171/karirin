@@ -207,9 +207,10 @@ export function CardStat({ label, value, style, ...props }) {
 }
 
 /* ── Tag / Badge ── */
-export function Tag({ children, star = false, style, ...props }) {
+export function Tag({ children, star = false, className = "", style, ...props }) {
   return (
     <span
+      className={className}
       style={{
         background: star ? "var(--color-star)" : "var(--color-paper-white)",
         color: "var(--color-ink-black)",
@@ -231,9 +232,12 @@ export function Tag({ children, star = false, style, ...props }) {
 }
 
 /* ── Feature list '+' ── */
-export function Feat({ children, style }) {
+export function Feat({ children, className = "", style }) {
   return (
-    <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginTop: "10px", fontSize: "var(--text-body)", ...style }}>
+    <div
+      className={`feat-row ${className}`.trim()}
+      style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginTop: "10px", fontSize: "var(--text-body)", ...style }}
+    >
       <span style={{ color: "var(--color-periwinkle-deep)", fontWeight: 600, flexShrink: 0 }}>+</span>
       <span>{children}</span>
     </div>

@@ -171,7 +171,7 @@ function Nav({ user, onOpenAuth, onLogout }) {
 
 function Hero({ onStartAssessment }) {
   return (
-    <section style={{ background: "var(--color-lavender)", padding: "80px 0 88px" }}>
+    <section className="hero-section" style={{ background: "var(--color-lavender)", padding: "80px 0 88px" }}>
       <div className="container hero-grid">
         <div>
           <Eyebrow>Career Platform Ekonomi & Bisnis</Eyebrow>
@@ -184,7 +184,7 @@ function Hero({ onStartAssessment }) {
             <ButtonFilled onClick={onStartAssessment}>Mulai Assessment Gratis</ButtonFilled>
             <ButtonOutline as="a" href="#programs">Lihat Program</ButtonOutline>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 28, fontSize: 14, fontWeight: 500, color: "var(--color-indigo-depth)" }}>
+          <div className="hero-badges" style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 28, fontSize: 14, fontWeight: 500, color: "var(--color-indigo-depth)" }}>
             <span>✦ Assessment gratis</span>
             <span>✦ Mentor praktisi aktif</span>
             <span>✦ Sertifikat digital</span>
@@ -197,6 +197,7 @@ function Hero({ onStartAssessment }) {
             alt="Mahasiswa dan profesional muda ekonomi bisnis berdiskusi melihat grafik karier di laptop"
           />
           <div
+            className="hero-chip"
             style={{
               marginTop: 16,
               background: "var(--color-paper-white)",
@@ -244,6 +245,7 @@ function Programs({ programs, onSelectProgram }) {
               style={{ padding: 0, overflow: "hidden" }}
             >
               <div
+                className="program-media"
                 style={{
                   position: "relative",
                   background: "var(--color-lavender)",
@@ -254,7 +256,7 @@ function Programs({ programs, onSelectProgram }) {
                   justifyContent: "center",
                 }}
               >
-                <Tag star={p.popular} style={{ position: "absolute", top: 14, left: 14 }}>
+                <Tag className="program-tag" star={p.popular} style={{ position: "absolute", top: 14, left: 14 }}>
                   {p.badge}
                 </Tag>
                 <img
@@ -264,17 +266,18 @@ function Programs({ programs, onSelectProgram }) {
                 />
               </div>
 
-              <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
+              <div className="program-body" style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3>{p.name}</h3>
-                <p style={{ fontSize: 14, fontWeight: 500, color: "var(--color-periwinkle-deep)", marginTop: 4 }}>
+                <p className="card-meta" style={{ fontSize: 14, fontWeight: 500, color: "var(--color-periwinkle-deep)", marginTop: 4 }}>
                   {p.kind} · {p.duration}
                 </p>
-                <p style={{ marginTop: 12, fontSize: 15, color: "var(--color-text-muted)", flexGrow: 1 }}>
+                <p className="card-desc" style={{ marginTop: 12, fontSize: 15, color: "var(--color-text-muted)", flexGrow: 1 }}>
                   {p.desc}
                 </p>
 
-                <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--color-mist)" }}>
+                <div className="program-footer" style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--color-mist)" }}>
                   <p
+                    className="card-price"
                     style={{
                       fontWeight: 600,
                       fontSize: 16,
@@ -290,7 +293,7 @@ function Programs({ programs, onSelectProgram }) {
                     </ButtonFilled>
                   ) : (
                     <ButtonOutline style={{ width: "100%" }} onClick={() => onSelectProgram(p)}>
-                      Pelajari Program
+                      Pelajari
                     </ButtonOutline>
                   )}
                 </div>
@@ -313,20 +316,21 @@ function Pricing({ programs, onSelectProgram }) {
           {programs.map((p) => (
             <CardPaper
               key={p.id}
-              className="card-hover"
+              className="card-hover compact-card"
               style={{
                 border: p.popular ? "2px solid var(--color-periwinkle)" : "1px solid var(--color-border-soft)",
                 padding: 24,
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <div className="pricing-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                 <h3>{p.name}</h3>
                 {p.popular ? <Tag star>Paling populer</Tag> : <Tag>{p.badge}</Tag>}
               </div>
-              <p style={{ fontSize: 13, fontWeight: 500, color: "var(--color-periwinkle-deep)", marginTop: 4 }}>
+              <p className="card-meta" style={{ fontSize: 13, fontWeight: 500, color: "var(--color-periwinkle-deep)", marginTop: 4 }}>
                 {p.kind} · {p.duration}
               </p>
               <p
+                className="pricing-amount"
                 style={{
                   fontFamily: "'Playfair Display', serif",
                   fontSize: 32,
@@ -337,15 +341,15 @@ function Pricing({ programs, onSelectProgram }) {
               >
                 {p.free ? "GRATIS" : `Rp${p.price.toLocaleString("id-ID")}`}
                 {!p.free && (
-                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: 14, color: "var(--color-text-muted)" }}>
+                  <span className="pricing-unit" style={{ fontFamily: "Inter, sans-serif", fontSize: 14, color: "var(--color-text-muted)" }}>
                     {" "}/ {p.unit}
                   </span>
                 )}
               </p>
 
-              <p style={{ marginTop: 10, fontSize: 14, color: "var(--color-text-muted)" }}>{p.desc}</p>
+              <p className="card-desc" style={{ marginTop: 10, fontSize: 14, color: "var(--color-text-muted)" }}>{p.desc}</p>
 
-              <div style={{ marginTop: 14, marginBottom: 20, flexGrow: 1 }}>
+              <div className="pricing-highlights" style={{ marginTop: 14, marginBottom: 20, flexGrow: 1 }}>
                 {p.highlights?.map((item) => (
                   <Feat key={item} style={{ fontSize: 14, marginTop: 8 }}>
                     {item}
@@ -382,6 +386,7 @@ function Steps() {
           {STEPS.map(([num, title, desc]) => (
             <div
               key={num}
+              className="compact-card"
               style={{
                 background: "rgba(255,255,255,0.08)",
                 border: "1px solid rgba(255,255,255,0.14)",
@@ -405,8 +410,8 @@ function Steps() {
               >
                 Langkah {num}
               </span>
-              <h3 style={{ margin: "16px 0 8px" }}>{title}</h3>
-              <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15 }}>{desc}</p>
+              <h3 style={{ margin: "12px 0 6px" }}>{title}</h3>
+              <p className="card-desc" style={{ color: "rgba(255,255,255,0.85)", fontSize: 15 }}>{desc}</p>
             </div>
           ))}
         </div>
@@ -524,7 +529,7 @@ export default function App() {
             <h2>Tantangan karier lulusan ekonomi &amp; bisnis</h2>
             <div className="grid-4" style={{ gap: 20, marginTop: 40 }}>
               {PROBLEMS.map(([num, title, desc]) => (
-                <CardMist key={num} style={{ padding: 28 }}>
+                <CardMist key={num} className="compact-card" style={{ padding: 28 }}>
                   <span
                     style={{
                       display: "inline-block",
@@ -539,8 +544,8 @@ export default function App() {
                   >
                     {num}
                   </span>
-                  <h3 style={{ margin: "16px 0 8px" }}>{title}</h3>
-                  <p style={{ color: "var(--color-text-muted)", fontSize: 15 }}>{desc}</p>
+                  <h3 style={{ margin: "12px 0 6px" }}>{title}</h3>
+                  <p className="card-desc" style={{ color: "var(--color-text-muted)", fontSize: 15 }}>{desc}</p>
                 </CardMist>
               ))}
             </div>
