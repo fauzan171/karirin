@@ -4,7 +4,7 @@ import {
   CardMist, CardPaper, MascotFrame, PhotoFrame, Tag, Feat,
 } from "./components/primitives";
 import { AssessmentModal, AuthModal, ProgramModal } from "./components/PresentationModals";
-import { FAQS_DATA, PROGRAMS_DATA } from "./shared/karirinData";
+import { FAQS_DATA, MENTORS_DATA, PROGRAMS_DATA } from "./shared/karirinData";
 
 const A = "/assets";
 
@@ -40,14 +40,16 @@ async function loadJson(url) {
 function useKaririnData() {
   const [programs, setPrograms] = useState(FALLBACK_PROGRAMS);
   const [faqs, setFaqs] = useState(FAQS_DATA);
+  const [mentors, setMentors] = useState(MENTORS_DATA);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [apiPrograms, apiFaqs] = await Promise.all([
+        const [apiPrograms, apiFaqs, apiMentors] = await Promise.all([
           loadJson("/api/programs"),
           loadJson("/api/faqs"),
+          loadJson("/api/mentors").catch(() => null),
         ]);
         if (cancelled) return;
         if (Array.isArray(apiPrograms) && apiPrograms.length > 0) {
@@ -60,6 +62,9 @@ function useKaririnData() {
         if (Array.isArray(apiFaqs) && apiFaqs.length > 0) {
           setFaqs(apiFaqs.map(({ q, a }) => ({ q, a })));
         }
+        if (Array.isArray(apiMentors) && apiMentors.length > 0) {
+          setMentors(apiMentors);
+        }
       } catch {
         /* keep fallback — aman saat demo offline / static preview */
       }
@@ -67,7 +72,7 @@ function useKaririnData() {
     return () => { cancelled = true; };
   }, []);
 
-  return { programs, faqs };
+  return { programs, faqs, mentors };
 }
 
 const PROBLEMS = [
@@ -175,7 +180,7 @@ function Hero({ onStartAssessment }) {
       <div className="container hero-grid">
         <div>
           <Eyebrow>Career Platform Ekonomi & Bisnis</Eyebrow>
-          <h1>Coba dulu perannya,<br />baru jalan kariernya.</h1>
+          <h1>Try the Role,<br />Reach the Goal.</h1>
           <p style={{ fontSize: "var(--text-subheading)", letterSpacing: "-0.2px", maxWidth: 540, marginTop: 18, color: "#1f1f29" }}>
             Karirin membantu mahasiswa &amp; lulusan ekonomi-bisnis menemukan karier yang tepat — akuntan, auditor,
             konsultan pajak, hingga financial analyst — lewat assessment, simulasi kerja, dan mentoring praktisi.
@@ -503,7 +508,7 @@ function FinalCta({ onStartAssessment }) {
 }
 
 export default function App() {
-  const { programs: PROGRAMS, faqs: FAQS } = useKaririnData();
+  const { programs: PROGRAMS, faqs: FAQS, mentors: MENTORS } = useKaririnData();
   const [showAssessment, setShowAssessment] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [authMode, setAuthMode] = useState(null);
@@ -636,7 +641,10 @@ export default function App() {
       )}
       {selectedProgram && (
         <ProgramModal
+          key={selectedProgram.id}
           program={selectedProgram}
+          mentors={MENTORS}
+          user={user}
           onClose={() => setSelectedProgram(null)}
           onStartAssessment={() => {
             setSelectedProgram(null);

@@ -34,6 +34,12 @@ export const PROGRAMS_DATA = [
       "Portofolio hasil simulasi",
     ],
     sampleCase: "Studi kasus KAP & korporasi: rekonsiliasi piutang usaha, koreksi fiskal PPh Badan, dan proyeksi arus kas.",
+    catalog: [
+      {
+        id: "sim-akuntan-manajemen",
+        title: "Simulasi Akuntan Manajemen",
+      },
+    ],
   },
   {
     id: "connect",
@@ -58,7 +64,7 @@ export const PROGRAMS_DATA = [
     kind: "Career Training",
     badge: "Bersertifikat",
     popular: false,
-    duration: "4 minggu intensif",
+    duration: "1 minggu intensif",
     price: 299000,
     unit: "program",
     desc: "Pelatihan intensif akuntansi, brevet pajak, dan audit praktis lengkap dengan sertifikat digital.",
@@ -68,6 +74,12 @@ export const PROGRAMS_DATA = [
       "Sertifikat digital terverifikasi",
     ],
     sampleCase: "Bootcamp praktik pembukuan PSAK, pelaporan e-Faktur/e-Bupot, serta kertas kerja audit berstandar industri.",
+    catalog: [
+      {
+        id: "train-auditor-internal",
+        title: "Training Auditor Internal",
+      },
+    ],
   },
 ];
 
@@ -190,3 +202,73 @@ export function scoreAssessment(answers) {
     secondary: TRACK_PROFILES[secondTrack],
   };
 }
+
+export const MENTORS_DATA = [
+  {
+    id: "fauzan",
+    name: "Fauzan",
+    role: "Management Accountant",
+    company: "Perusahaan Manufaktur Tbk · Divisi Finance",
+    experience: "5+ tahun",
+    price: 99000,
+    initials: "FZ",
+    bio: "Membantu mahasiswa & fresh graduate memahami akuntansi manajemen, penganggaran, pengendalian biaya, dan pelaporan manajerial.",
+    focus: ["Akuntansi Biaya & Budgeting", "Analisis Kinerja Keuangan", "Karier Corporate Finance"],
+    slots: ["09:00 WIB", "13:00 WIB", "16:00 WIB", "19:30 WIB"],
+  },
+  {
+    id: "ojan",
+    name: "Ojan",
+    role: "Corporate Finance Manager",
+    company: "Industri Perbankan & Jasa Keuangan",
+    experience: "7+ tahun",
+    price: 99000,
+    initials: "OJ",
+    bio: "Berpengalaman memimpin perencanaan keuangan dan strategi bisnis korporat; fokus pada manajemen keuangan, arah karier FEB, dan review CV.",
+    focus: ["Manajemen Keuangan Korporat", "Strategi Bisnis & Perbankan", "Bedah CV & Interview MT"],
+    slots: ["10:00 WIB", "14:00 WIB", "17:00 WIB", "20:00 WIB"],
+  },
+  {
+    id: "nadia",
+    name: "Nadia Putri, CPA",
+    role: "Senior External Auditor",
+    company: "KAP Big 4",
+    experience: "6 tahun",
+    price: 99000,
+    initials: "NP",
+    bio: "Praktisi audit eksternal yang membimbing persiapan tes teknis KAP, working paper, dan strategi sertifikasi CPA.",
+    focus: ["Persiapan Rekrutmen Big 4", "Simulasi Working Paper Audit", "Strategi Sertifikasi CPA"],
+    slots: ["18:30 WIB", "19:30 WIB", "20:30 WIB"],
+  },
+  {
+    id: "bagas",
+    name: "Bagas Pratama, BKP",
+    role: "Tax Consultant",
+    company: "Firma Konsultan Pajak",
+    experience: "5 tahun",
+    price: 99000,
+    initials: "BP",
+    bio: "Konsultan pajak bersertifikat yang siap membedah praktik Coretax, rekonsiliasi fiskal, dan jalur karier pajak.",
+    focus: ["Koreksi Fiskal & PPh/PPN", "Roadmap Brevet A/B & USKP", "Karier di Divisi Tax"],
+    slots: ["11:00 WIB", "15:00 WIB", "19:00 WIB"],
+  },
+  {
+    id: "clarissa",
+    name: "Clarissa Wijaya",
+    role: "Financial Analyst",
+    company: "Perbankan & Riset Ekuitas",
+    experience: "5 tahun",
+    price: 99000,
+    initials: "CW",
+    bio: "Analis keuangan perbankan yang mendampingi latihan financial modeling, valuasi DCF, dan persiapan MT Perbankan.",
+    focus: ["Financial Modeling & Valuasi", "Persiapan MT Perbankan", "Review Portofolio Analisis"],
+    slots: ["09:30 WIB", "13:30 WIB", "18:00 WIB"],
+  },
+];
+
+export const PAYMENT_METHODS = [
+  { id: "qris", label: "QRIS (Semua E-Wallet & Mobile Banking)", badge: "Instan" },
+  { id: "va_bca", label: "BCA Virtual Account", badge: "Otomatis" },
+  { id: "va_mandiri", label: "Mandiri Virtual Account", badge: "Otomatis" },
+  { id: "ewallet", label: "GoPay / OVO / DANA", badge: "Instan" },
+];

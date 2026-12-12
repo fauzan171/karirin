@@ -49,6 +49,10 @@ export default function GlobalStyles() {
         transform: translateY(-4px);
         border-color: var(--color-periwinkle) !important;
       }
+      .mentor-card:hover {
+        border-color: var(--color-periwinkle-deep) !important;
+        background: var(--color-lavender) !important;
+      }
 
       h1, h2 {
         font-family: 'Playfair Display', ui-serif, Georgia, serif;
